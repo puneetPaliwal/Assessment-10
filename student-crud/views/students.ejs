@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Students</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial;
+            background:#f4f4f4;
+        }
+
+        .navbar{
+            background:black;
+            padding:15px;
+            text-align:center;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            margin:15px;
+            font-size:18px;
+        }
+
+        .container{
+            width:85%;
+            margin:auto;
+            margin-top:40px;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th{
+            background:#007bff;
+            color:white;
+            padding:12px;
+        }
+
+        table td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid gray;
+        }
+
+        .edit{
+            background:green;
+            color:white;
+            padding:8px 12px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .delete{
+            background:red;
+            color:white;
+            padding:8px 12px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="navbar">
+
+        <a href="/">Home Page</a>
+
+        <a href="/about">About Us</a>
+
+        <a href="/contact">Contact Us</a>
+
+        <a href="/students/add">Add Student</a>
+
+        <a href="/students">List Of Students</a>
+
+    </div>
+
+    <div class="container">
+
+        <h1>Student List</h1>
+
+        <table>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Marks</th>
+                <th>Actions</th>
+
+            </tr>
+
+            <% students.forEach(student => { %>
+
+            <tr>
+
+                <td><%= student.id %></td>
+
+                <td><%= student.name %></td>
+
+                <td><%= student.course %></td>
+
+                <td><%= student.marks %></td>
+
+                <td style="display:flex; justify-content:center; gap:10px;">
+
+                    <a
+                        class="edit"
+                        href="/students/edit/<%= student.id %>">
+                        Edit
+                    </a>
+                        
+                    <a
+                        class="delete"
+                        href="/students/delete/<%= student.id %>">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+            <% }) %>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

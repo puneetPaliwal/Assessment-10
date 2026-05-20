@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Add Student</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial;
+            background:#f4f4f4;
+        }
+
+        .navbar{
+            background:black;
+            padding:15px;
+            text-align:center;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            margin:15px;
+            font-size:18px;
+        }
+
+        .form-box{
+            width:400px;
+            margin:50px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        label{
+            display:block;
+            margin-top:10px;
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            box-sizing:border-box;
+        }
+
+       button{
+            width:100%;
+            padding:12px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="navbar">
+
+        <a href="/">Home Page</a>
+
+        <a href="/about">About Us</a>
+
+        <a href="/contact">Contact Us</a>
+
+        <a href="/students/add">Add Student</a>
+
+        <a href="/students">List Of Students</a>
+
+    </div>
+
+    <div class="form-box">
+
+        <h2>Add Student</h2>
+
+        <form action="/students/save" method="POST">
+
+            <label>Name</label>
+
+            <input type="text" name="name">
+
+            <label>Course</label>
+
+            <input type="text" name="course">
+
+            <label>Marks</label>
+
+            <input type="number" name="marks">
+
+            <button type="submit">
+                Save Student
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
